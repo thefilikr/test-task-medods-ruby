@@ -1,0 +1,376 @@
+---
+openapi: 3.0.1
+info:
+  title: API V1
+  version: v1
+paths:
+  "/api/v1/patients":
+    get:
+      summary: Retrieves all patients
+      tags:
+      - Patients
+      parameters:
+      - name: first_name
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: last_name
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: birthday
+        in: query
+        format: date
+        required: false
+        schema:
+          type: string
+      - name: gender
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: patients found
+    post:
+      summary: Creates a patient
+      tags:
+      - Patients
+      parameters: []
+      responses:
+        '201':
+          description: patient created
+        '422':
+          description: invalid request
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                first_name:
+                  type: string
+                last_name:
+                  type: string
+                middle_name:
+                  type: string
+                birthday:
+                  type: string
+                  format: date
+                gender:
+                  type: string
+                height:
+                  type: number
+                weight:
+                  type: number
+              required:
+              - first_name
+              - last_name
+              - birthday
+              - gender
+  "/api/v1/patients/{id}":
+    parameters:
+    - name: id
+      in: path
+      description: Patient ID
+      required: true
+      schema:
+        type: integer
+    get:
+      summary: Retrieves a patient
+      tags:
+      - Patients
+      responses:
+        '200':
+          description: patient found
+        '404':
+          description: patient not found
+    put:
+      summary: Updates a patient
+      tags:
+      - Patients
+      parameters: []
+      responses:
+        '200':
+          description: patient updated
+        '422':
+          description: invalid request
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                first_name:
+                  type: string
+                last_name:
+                  type: string
+                middle_name:
+                  type: string
+                birthday:
+                  type: string
+                  format: date
+                gender:
+                  type: string
+                height:
+                  type: number
+                weight:
+                  type: number
+    delete:
+      summary: Deletes a patient
+      tags:
+      - Patients
+      responses:
+        '204':
+          description: patient deleted
+  "/api/v1/patients/{patient_id}/bmr_calculations":
+    parameters:
+    - name: patient_id
+      in: path
+      description: Patient ID
+      required: true
+      schema:
+        type: integer
+    get:
+      summary: Lists BMR calculations
+      tags:
+      - BMRCalculations
+      responses:
+        '200':
+          description: BMR calculations retrieved
+    post:
+      summary: Creates a BMR calculation
+      tags:
+      - BMRCalculations
+      parameters: []
+      responses:
+        '201':
+          description: BMR calculation created
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                formula:
+                  type: string
+              required:
+              - formula
+  "/api/v1/patients/{patient_id}/bmi_calculations":
+    parameters:
+    - name: patient_id
+      in: path
+      description: Patient ID
+      required: true
+      schema:
+        type: integer
+    post:
+      summary: Creates a BMI calculation
+      tags:
+      - BMICalculations
+      responses:
+        '200':
+          description: BMI calculated
+  "/api/v1/doctors":
+    get:
+      summary: Retrieves all doctors
+      tags:
+      - Doctors
+      parameters:
+      - name: first_name
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: last_name
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: doctors found
+    post:
+      summary: Creates a doctor
+      tags:
+      - Doctors
+      parameters: []
+      responses:
+        '201':
+          description: doctor created
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                first_name:
+                  type: string
+                last_name:
+                  type: string
+                middle_name:
+                  type: string
+              required:
+              - first_name
+              - last_name
+  "/api/v1/doctors/{id}":
+    parameters:
+    - name: id
+      in: path
+      description: Doctor ID
+      required: true
+      schema:
+        type: integer
+    get:
+      summary: Retrieves a doctor
+      tags:
+      - Doctors
+      responses:
+        '200':
+          description: doctor found
+    put:
+      summary: Updates a doctor
+      tags:
+      - Doctors
+      parameters: []
+      responses:
+        '200':
+          description: doctor updated
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                first_name:
+                  type: string
+                last_name:
+                  type: string
+                middle_name:
+                  type: string
+    delete:
+      summary: Deletes a doctor
+      tags:
+      - Doctors
+      responses:
+        '204':
+          description: doctor deleted
+  "/api/v1/patients/{patient_id}/patient_doctors":
+    get:
+      summary: Lists all doctors for a patient
+      tags:
+      - PatientDoctors
+      parameters:
+      - name: patient_id
+        in: path
+        description: Patient ID
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: relations found
+    post:
+      summary: Fails to create relation for patient
+      tags:
+      - PatientDoctors
+      parameters: []
+      responses:
+        '201':
+          description: relation created
+        '422':
+          description: invalid request
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                doctor_id:
+                  type: integer
+              required:
+              - doctor_id
+  "/api/v1/patients/{patient_id}/patient_doctors/{id}":
+    delete:
+      summary: Deletes a relation for patient
+      tags:
+      - PatientDoctors
+      parameters:
+      - name: patient_id
+        in: path
+        description: Patient ID
+        required: true
+        schema:
+          type: integer
+      - name: id
+        in: path
+        description: Relation ID
+        required: true
+        schema:
+          type: integer
+      responses:
+        '204':
+          description: relation deleted
+  "/api/v1/doctors/{doctor_id}/patient_doctors":
+    get:
+      summary: Lists all patients for a doctor
+      tags:
+      - PatientDoctors
+      parameters:
+      - name: doctor_id
+        in: path
+        description: Doctor ID
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: relations found
+    post:
+      summary: Fails to create relation for doctor
+      tags:
+      - PatientDoctors
+      parameters: []
+      responses:
+        '201':
+          description: relation created
+        '422':
+          description: invalid request
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                patient_id:
+                  type: integer
+              required:
+              - patient_id
+  "/api/v1/doctors/{doctor_id}/patient_doctors/{id}":
+    delete:
+      summary: Deletes a relation for doctor
+      tags:
+      - PatientDoctors
+      parameters:
+      - name: doctor_id
+        in: path
+        description: Doctor ID
+        required: true
+        schema:
+          type: integer
+      - name: id
+        in: path
+        description: Relation ID
+        required: true
+        schema:
+          type: integer
+      responses:
+        '204':
+          description: relation deleted
+servers:
+- url: http://{defaultHost}
+  variables:
+    defaultHost:
+      default: localhost:3000

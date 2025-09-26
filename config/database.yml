@@ -1,0 +1,17 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  host: <%= ENV['DB_HOST'] || 'localhost' %>
+  username: <%= ENV['DB_USERNAME'] || 'postgres' %>
+  password: <%= ENV['DB_PASSWORD'] || 'password' %>
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  database: <%= ENV['DB_DATABASE'] || 'postgres' %>
+
+development:
+  <<: *default
+  database: <%= ENV['DB_DATABASE'] || 'patient_management_api_development' %>
+
+test:
+  <<: *default
+  database: <%= ENV['DB_DATABASE'] || 'patient_management_api_test' %>
+
