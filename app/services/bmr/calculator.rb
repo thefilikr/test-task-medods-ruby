@@ -6,12 +6,7 @@ module Bmr
     end
 
     def call
-      result = @formula.calculate(@patient)
-      @patient.bmr_calculations.create!(
-        formula: @formula.name,
-        result: result,
-        calculated_at: Time.current
-      )
+      @formula.calculate(@patient) # возвращает число
     end
   end
 end

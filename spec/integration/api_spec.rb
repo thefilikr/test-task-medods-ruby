@@ -132,7 +132,7 @@ RSpec.describe 'API V1', type: :request do
   ##########################
   # BMI Calculations
   ##########################
-  path '/api/v1/patients/{patient_id}/bmi_calculations' do
+  path '/api/v1/patients/{patient_id}/bmi_calculation' do
     parameter name: :patient_id, in: :path, type: :integer, description: 'Patient ID'
 
     post 'Creates a BMI calculation' do

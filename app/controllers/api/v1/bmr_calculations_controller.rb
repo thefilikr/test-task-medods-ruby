@@ -11,12 +11,17 @@ module Api
 
       def create
         formula = params.require(:formula)
-        calculator = Bmr::Calculator.new(@patient, formula)
-        result = calculator.calculate
+        calculator = Bmr::Calculator.new(patient: @patient, formula: formula)
+        result = calculator.call
 
-        bmr_record = @patient.bmr_calculations.create!(formula: formula, result: result, calculated_at: Time.current)
+        bmr_record = @patient.bmr_calculations.create!(
+          formula: formula,
+          result: result,
+          calculated_at: Time.current
+        )
         render_resource(bmr_record, BmrCalculationSerializer, status: :created)
       end
+
 
       private
 
